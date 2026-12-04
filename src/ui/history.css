@@ -1,0 +1,60 @@
+/* History window, modeled on ShareX's: toolbar, list with a header row, splitter, filters + preview on the right. */
+.hist { display: grid; grid-template-rows: auto auto 1fr; height: 100%; min-height: 0; padding: 0 10px 10px; gap: 10px; box-sizing: border-box; }
+.hist-toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px; margin: 10px 0 0; background: var(--bg-toolbar); border: 1px solid var(--border); border-radius: 8px;
+}
+.hist-search { position: relative; width: 250px; }
+.hist-search input { width: 100%; box-sizing: border-box; padding: 7px 38px 7px 12px; }
+.hist-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: 0.7; }
+.hist-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); min-height: 0 !important; padding: 4px !important; border: 0; background: transparent; display: grid; place-items: center; }
+.hist-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 12px; }
+.hist-btn.icon { padding: 4px 8px; }
+.hist-btn.active { background: var(--accent-gradient); color: var(--accent-fg); border-color: transparent; }
+.hist-btn.primary { background: var(--accent-gradient); color: var(--accent-fg); border-color: transparent; }
+.hist-count { margin-left: auto; opacity: 0.75; font-size: 12px; font-weight: 400; }
+.hist-note { margin: 0; }
+
+.hist-main { display: grid; min-height: 0; }
+.hist-list-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.hist-row { display: grid; grid-template-columns: 18px 130px minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 8px; align-items: center; padding: 0 10px; }
+.hist-head { padding: 8px 10px; background: var(--control-bg); border-bottom: 1px solid var(--border); font-weight: 600; opacity: 0.85; }
+.hist-list { flex: 1; min-height: 0; overflow-y: auto; outline: none; padding: 0; position: relative; }
+.hist-item { height: 34px; cursor: default; border-bottom: 1px solid transparent; user-select: none; }
+.hist-item:hover { background: var(--control-hover); }
+.hist-item.selected { background: var(--accent-gradient); color: var(--accent-fg); }
+.hist-item.selected .dim { opacity: 0.85; }
+.hist-cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.hist-cell.dim { opacity: 0.7; }
+.hist-type { display: grid; place-items: center; opacity: 0.8; }
+.hist-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 40px 12px; opacity: 0.85; text-align: center; }
+.hist-spin { animation: hist-rotate 1s linear infinite; }
+@keyframes hist-rotate { to { transform: rotate(360deg); } }
+
+.hist-split { cursor: col-resize; touch-action: none; position: relative; }
+.hist-split::after { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: transparent; }
+.hist-split:hover::after { background: var(--separator); }
+
+.hist-right { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow-y: auto; gap: 10px; }
+.hist-advanced { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.hist-adv-head { display: flex; align-items: center; justify-content: space-between; }
+.hist-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hist-field { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.hist-check { display: flex; align-items: center; gap: 8px; margin: 0; }
+.hist-preview-area { flex: 1; min-height: 0; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow-y: auto; }
+.hist-detail { display: flex; flex-direction: column; gap: 8px; }
+.hist-preview {
+  border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  background: conic-gradient(#3a3a3a 25%, #2c2c2c 0 50%, #3a3a3a 0 75%, #2c2c2c 0) 0 0 / 16px 16px;
+}
+.hist-preview video { width: 100%; display: block; background: #000; max-height: 46vh; }
+.hist-mini { width: 40%; border-radius: 4px; background: #000; }
+.hist-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hist-msg { font-weight: 400; opacity: 0.8; }
+.hist-stats { width: 520px; }
+.hist-stats pre { margin: 10px 0 0; max-height: 50vh; overflow: auto; background: var(--control-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: var(--mono); font-size: 12.5px; font-weight: 400; white-space: pre-wrap; }
+
+@media (max-width: 900px) {
+  .hist-main { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 1fr auto; }
+  .hist-split { display: none; }
+}

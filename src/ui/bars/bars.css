@@ -1,0 +1,36 @@
+/* Floating recorder bar and control bar: compact dark pills, draggable, in the window's transparent area. */
+body.bar-body { background: transparent !important; overflow: hidden; }
+body.bar-body #root { display: grid; place-items: center; }
+.bar {
+  -webkit-app-region: drag;
+  box-sizing: border-box; width: calc(100% - 8px); height: calc(100% - 8px);
+  display: flex; align-items: center; gap: 6px; padding: 0 10px;
+  background: var(--bg-popup); color: var(--text); border: 1px solid #3a3a3a; border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); font-weight: 600;
+}
+.bar button, .bar select { -webkit-app-region: no-drag; }
+.bar-record {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 16px; border-radius: 10px;
+  background: #dc2626; border: 1px solid #ef4444; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.bar-record:hover:not(:disabled) { background: #ef4444; }
+.bar-record:disabled { opacity: 0.6; cursor: default; }
+.bar-dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; flex: none; }
+.bar.control .bar-dot { background: #ef4444; }
+.bar.control .bar-dot.paused { background: #9ca3af; }
+.bar-dot.blink { animation: bar-blink 1.2s ease-in-out infinite; }
+@keyframes bar-blink { 50% { opacity: 0.35; } }
+.bar-sep { width: 1px; height: 26px; background: #444; margin: 0 4px; }
+.bar-icon {
+  width: 36px; height: 36px; display: grid; place-items: center; padding: 0; min-height: 0;
+  background: transparent; border: 1px solid transparent; border-radius: 8px; color: #9ca3af; cursor: pointer;
+}
+.bar-icon:hover { background: var(--control-hover); color: var(--text); }
+.bar-icon.on { color: var(--accent-start); }
+.bar-icon.stop { color: #ef4444; }
+.bar-source { min-height: 34px; max-width: 170px; padding: 2px 8px; }
+.bar-spacer { flex: 1; }
+.bar-timer { font-size: 20px; letter-spacing: 0.5px; min-width: 104px; font-weight: 600; }
+.bar-status { font-size: 12px; font-weight: 400; opacity: 0.75; white-space: nowrap; }
+.bar-count { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #dc2626; color: #fff; font-size: 17px; font-weight: 700; flex: none; }
+.bar-error { color: #f87171; font-weight: 700; padding: 0 6px; }
